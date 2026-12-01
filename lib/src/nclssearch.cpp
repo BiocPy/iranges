@@ -44,6 +44,9 @@ py::object perform_follow(
     const std::string& select,
     int num_threads = 1) {
 
+    if (num_threads < 1) {
+        throw std::invalid_argument("num_threads must be >= 1");
+    }
     auto q_starts_ptr = static_cast<const Position*>(query_starts.request().ptr);
     Index n_queries = query_starts.request().shape[0];
 
@@ -111,6 +114,9 @@ py::object perform_precede(
     const std::string& select,
     int num_threads = 1) {
 
+    if (num_threads < 1) {
+        throw std::invalid_argument("num_threads must be >= 1");
+    }
     auto q_ends_ptr = static_cast<const Position*>(query_ends.request().ptr);
     Index n_queries = query_ends.request().shape[0];
 
@@ -179,6 +185,9 @@ py::object perform_nearest(
     int num_threads=1,
     bool adjacent_equals_overlap=false) {
 
+    if (num_threads < 1) {
+        throw std::invalid_argument("num_threads must be >= 1");
+    }
     auto q_starts_ptr = static_cast<const Position*>(query_starts.request().ptr);
     auto q_ends_ptr = static_cast<const Position*>(query_ends.request().ptr);
     Index n_queries = query_starts.request().shape[0];
@@ -275,6 +284,9 @@ pybind11::tuple perform_nearest_groups(
     int num_threads=1,
     bool adjacent_equals_overlap=false) {
 
+    if (num_threads < 1) {
+        throw std::invalid_argument("num_threads must be >= 1");
+    }
     auto s_starts_ptr = static_cast<const Position*>(self_starts.request().ptr);
     auto s_ends_ptr = static_cast<const Position*>(self_ends.request().ptr);
     auto q_starts_ptr = static_cast<const Position*>(query_starts.request().ptr);
