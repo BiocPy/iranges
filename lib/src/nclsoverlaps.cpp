@@ -41,6 +41,9 @@ pybind11::tuple perform_find_overlaps(
     int min_overlap,
     int num_threads=1) {
 
+    if (num_threads < 1) {
+        throw std::invalid_argument("num_threads must be >= 1");
+    }
     py::buffer_info q_starts_buf = query_starts.request();
     py::buffer_info q_ends_buf = query_ends.request();
 
@@ -160,6 +163,9 @@ pybind11::tuple perform_find_overlaps_groups(
     int min_overlap,
     int num_threads=1) {
 
+    if (num_threads < 1) {
+        throw std::invalid_argument("num_threads must be >= 1");
+    }
     auto s_starts_ptr = static_cast<const Position*>(self_starts.request().ptr);
     auto s_ends_ptr = static_cast<const Position*>(self_ends.request().ptr);
     auto q_starts_ptr = static_cast<const Position*>(query_starts.request().ptr);
