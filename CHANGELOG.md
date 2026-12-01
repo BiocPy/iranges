@@ -1,9 +1,10 @@
 # Changelog
 
-## Version 0.7.0 - 0.7.2
+## Version 0.7.0 - 0.7.3
 
 - Classes extend `BiocObject` from biocutils.
 - `validate` param in the constructor is renamed to `_validate`.
+- Checks for `num_threads>=1` [[btraven00](https://github.com/btraven00)].
 
 ## Version 0.6.0
 
