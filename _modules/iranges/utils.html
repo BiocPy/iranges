@@ -4,10 +4,11 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark"><link rel="index" title="Index" href="../../genindex.html"><link rel="search" title="Search" href="../../search.html">
 
-    <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
-        <title>iranges.utils - IRanges 0.7.3 documentation</title>
+    <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
+        <title>iranges.utils - IRanges 0.7.4 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
     <link rel="stylesheet" type="text/css" href="../../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx_autodoc_typehints.css?v=057ac668" />
     <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
     <link rel="stylesheet" type="text/css" href="../../_static/styles/furo-extensions.css?v=8dab3a3b" />
     
@@ -161,7 +162,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../index.html"><div class="brand">IRanges 0.7.3 documentation</div></a>
+      <a href="../../index.html"><div class="brand">IRanges 0.7.4 documentation</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -182,7 +183,7 @@
       
       <div class="sidebar-sticky"><a class="sidebar-brand" href="../../index.html">
   
-  <span class="sidebar-brand-text">IRanges 0.7.3 documentation</span>
+  <span class="sidebar-brand-text">IRanges 0.7.4 documentation</span>
   
 </a><form class="sidebar-search-container" method="get" action="../../search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
@@ -243,9 +244,9 @@
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 
-<span class="n">__author__</span> <span class="o">=</span> <span class="s2">&quot;Jayaram Kancherla&quot;</span>
-<span class="n">__copyright__</span> <span class="o">=</span> <span class="s2">&quot;jkanche&quot;</span>
-<span class="n">__license__</span> <span class="o">=</span> <span class="s2">&quot;MIT&quot;</span>
+<span class="n">__author__</span> <span class="o">=</span> <span class="s2">"Jayaram Kancherla"</span>
+<span class="n">__copyright__</span> <span class="o">=</span> <span class="s2">"jkanche"</span>
+<span class="n">__license__</span> <span class="o">=</span> <span class="s2">"MIT"</span>
 
 
 <div class="viewcode-block" id="normalize_array">
@@ -253,7 +254,7 @@
 <span class="k">def</span><span class="w"> </span><span class="nf">normalize_array</span><span class="p">(</span>
     <span class="n">x</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Union</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">number</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]],</span> <span class="n">length</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">dtype</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">dtype</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">int32</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ma</span><span class="o">.</span><span class="n">MaskedArray</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Normalize input to masked array with proper length and type.</span>
+<span class="w">    </span><span class="sd">"""Normalize input to masked array with proper length and type.</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        x:</span>
@@ -267,7 +268,7 @@
 
 <span class="sd">    Returns:</span>
 <span class="sd">        Normalized masked array.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="c1"># If None, return a masked array of the expected length</span>
     <span class="c1"># so the downstream code is less complicated</span>
     <span class="k">if</span> <span class="n">x</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
@@ -287,7 +288,7 @@
         <span class="n">repeats</span> <span class="o">=</span> <span class="n">length</span> <span class="o">//</span> <span class="nb">len</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="o">+</span> <span class="p">(</span><span class="mi">1</span> <span class="k">if</span> <span class="n">length</span> <span class="o">%</span> <span class="nb">len</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="k">else</span> <span class="mi">0</span><span class="p">)</span>
         <span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">tile</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">repeats</span><span class="p">)[:</span><span class="n">length</span><span class="p">]</span>
     <span class="k">elif</span> <span class="nb">len</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="o">&gt;</span> <span class="n">length</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="ne">Exception</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;input length </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="si">}</span><span class="s2"> exceeds expected length </span><span class="si">{</span><span class="n">length</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="k">raise</span> <span class="ne">Exception</span><span class="p">(</span><span class="sa">f</span><span class="s2">"input length </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="si">}</span><span class="s2"> exceeds expected length </span><span class="si">{</span><span class="n">length</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
     <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">ma</span><span class="o">.</span><span class="n">masked_array</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">dtype</span><span class="p">,</span> <span class="n">mask</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span></div>
 
@@ -296,7 +297,7 @@
 <div class="viewcode-block" id="handle_negative_coords">
 <a class="viewcode-back" href="../../api/iranges.html#iranges.utils.handle_negative_coords">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">handle_negative_coords</span><span class="p">(</span><span class="n">coords</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ma</span><span class="o">.</span><span class="n">MaskedArray</span><span class="p">,</span> <span class="n">ref_len</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ma</span><span class="o">.</span><span class="n">MaskedArray</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Convert negative coordinates to positive using reference length.</span>
+<span class="w">    </span><span class="sd">"""Convert negative coordinates to positive using reference length.</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        coords:</span>
@@ -307,7 +308,7 @@
 
 <span class="sd">    Returns:</span>
 <span class="sd">        Array with negative coordinates converted to positive.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">ma</span><span class="o">.</span><span class="n">where</span><span class="p">((</span><span class="o">~</span><span class="n">coords</span><span class="o">.</span><span class="n">mask</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">coords</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">),</span> <span class="n">ref_len</span> <span class="o">+</span> <span class="n">coords</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">coords</span><span class="p">)</span></div>
 
 
@@ -317,7 +318,7 @@
 <span class="k">def</span><span class="w"> </span><span class="nf">clip_ranges</span><span class="p">(</span>
     <span class="n">starts</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">widths</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">min_val</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">max_val</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Clip ranges to specified bounds.</span>
+<span class="w">    </span><span class="sd">"""Clip ranges to specified bounds.</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        starts:</span>
@@ -336,7 +337,7 @@
 
 <span class="sd">    Returns:</span>
 <span class="sd">        Tuple of clipped (starts, widths) ranges.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">ends</span> <span class="o">=</span> <span class="n">starts</span> <span class="o">+</span> <span class="n">widths</span> <span class="o">-</span> <span class="mi">1</span>
 
     <span class="k">if</span> <span class="n">min_val</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
@@ -358,7 +359,7 @@
     <span class="n">downstream</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">],</span>
     <span class="n">site</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Helper for promoters/terminators.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Helper for promoters/terminators."""</span>
     <span class="n">length</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">starts</span><span class="p">)</span>
 
     <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">starts</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
@@ -368,12 +369,12 @@
     <span class="n">downstream_arr</span> <span class="o">=</span> <span class="n">normalize_array</span><span class="p">(</span><span class="n">downstream</span><span class="p">,</span> <span class="n">length</span><span class="p">)</span>
 
     <span class="k">if</span> <span class="n">upstream_arr</span><span class="o">.</span><span class="n">mask</span><span class="o">.</span><span class="n">any</span><span class="p">()</span> <span class="ow">or</span> <span class="n">downstream_arr</span><span class="o">.</span><span class="n">mask</span><span class="o">.</span><span class="n">any</span><span class="p">():</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;&#39;upstream&#39; and &#39;downstream&#39; cannot be NA&quot;</span><span class="p">)</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"'upstream' and 'downstream' cannot be NA"</span><span class="p">)</span>
 
     <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">upstream_arr</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">)</span> <span class="ow">or</span> <span class="n">np</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">downstream_arr</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">):</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;&#39;upstream&#39; and &#39;downstream&#39; must be &gt;= 0&quot;</span><span class="p">)</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"'upstream' and 'downstream' must be &gt;= 0"</span><span class="p">)</span>
 
-    <span class="n">site_pos</span> <span class="o">=</span> <span class="n">starts</span> <span class="k">if</span> <span class="n">site</span> <span class="o">==</span> <span class="s2">&quot;TSS&quot;</span> <span class="k">else</span> <span class="n">starts</span> <span class="o">+</span> <span class="n">widths</span> <span class="o">-</span> <span class="mi">1</span>
+    <span class="n">site_pos</span> <span class="o">=</span> <span class="n">starts</span> <span class="k">if</span> <span class="n">site</span> <span class="o">==</span> <span class="s2">"TSS"</span> <span class="k">else</span> <span class="n">starts</span> <span class="o">+</span> <span class="n">widths</span> <span class="o">-</span> <span class="mi">1</span>
 
     <span class="n">new_starts</span> <span class="o">=</span> <span class="n">site_pos</span> <span class="o">-</span> <span class="n">upstream_arr</span><span class="o">.</span><span class="n">data</span>
     <span class="n">new_ends</span> <span class="o">=</span> <span class="n">site_pos</span> <span class="o">+</span> <span class="n">downstream_arr</span><span class="o">.</span><span class="n">data</span> <span class="o">-</span> <span class="mi">1</span>
@@ -386,7 +387,7 @@
 <div class="viewcode-block" id="calc_gap_and_overlap">
 <a class="viewcode-back" href="../../api/iranges.html#iranges.utils.calc_gap_and_overlap">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">calc_gap_and_overlap</span><span class="p">(</span><span class="n">start1</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">width1</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">start2</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">width2</span><span class="p">:</span> <span class="nb">int</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Calculate gap, overlap and relative position between two intervals.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Calculate gap, overlap and relative position between two intervals."""</span>
 
     <span class="n">end1</span> <span class="o">=</span> <span class="n">start1</span> <span class="o">+</span> <span class="n">width1</span> <span class="o">-</span> <span class="mi">1</span>
     <span class="n">end2</span> <span class="o">=</span> <span class="n">start2</span> <span class="o">+</span> <span class="n">width2</span> <span class="o">-</span> <span class="mi">1</span>
@@ -398,15 +399,15 @@
     <span class="k">if</span> <span class="n">end1</span> <span class="o">&lt;</span> <span class="n">start2</span><span class="p">:</span>
         <span class="c1"># First interval precedes second</span>
         <span class="n">gap</span> <span class="o">=</span> <span class="n">start2</span> <span class="o">-</span> <span class="n">end1</span> <span class="o">-</span> <span class="mi">1</span>
-        <span class="n">position</span> <span class="o">=</span> <span class="s2">&quot;start&quot;</span>
+        <span class="n">position</span> <span class="o">=</span> <span class="s2">"start"</span>
     <span class="k">elif</span> <span class="n">end2</span> <span class="o">&lt;</span> <span class="n">start1</span><span class="p">:</span>
         <span class="c1"># First interval follows second</span>
         <span class="n">gap</span> <span class="o">=</span> <span class="n">start1</span> <span class="o">-</span> <span class="n">end2</span> <span class="o">-</span> <span class="mi">1</span>
-        <span class="n">position</span> <span class="o">=</span> <span class="s2">&quot;end&quot;</span>
+        <span class="n">position</span> <span class="o">=</span> <span class="s2">"end"</span>
     <span class="k">else</span><span class="p">:</span>
         <span class="c1"># Intervals overlap</span>
         <span class="n">gap</span> <span class="o">=</span> <span class="o">-</span><span class="n">overlap</span>
-        <span class="n">position</span> <span class="o">=</span> <span class="s2">&quot;overlap&quot;</span>
+        <span class="n">position</span> <span class="o">=</span> <span class="s2">"overlap"</span>
 
     <span class="k">return</span> <span class="n">gap</span><span class="p">,</span> <span class="n">overlap</span><span class="p">,</span> <span class="n">position</span></div>
 
@@ -415,7 +416,7 @@
 <div class="viewcode-block" id="find_interval">
 <a class="viewcode-back" href="../../api/iranges.html#iranges.utils.find_interval">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">find_interval</span><span class="p">(</span><span class="n">x</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">vec</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Python implementation of R&#39;s findInterval function.</span>
+<span class="w">    </span><span class="sd">"""Python implementation of R's findInterval function.</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        x:</span>
@@ -426,11 +427,11 @@
 
 <span class="sd">    Returns:</span>
 <span class="sd">        NumPy array of indices indicating which interval each x value falls into.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">vec</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
         <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">x</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int32</span><span class="p">)</span>
 
-    <span class="n">indices</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">searchsorted</span><span class="p">(</span><span class="n">vec</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">side</span><span class="o">=</span><span class="s2">&quot;right&quot;</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span>
+    <span class="n">indices</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">searchsorted</span><span class="p">(</span><span class="n">vec</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">side</span><span class="o">=</span><span class="s2">"right"</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span>
     <span class="k">return</span> <span class="n">indices</span></div>
 
 </pre></div>
@@ -465,7 +466,7 @@
       
     </aside>
   </div>
-</div><script src="../../_static/documentation_options.js?v=c98573da"></script>
+</div><script src="../../_static/documentation_options.js?v=020ce317"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/scripts/furo.js?v=46bd48cc"></script>

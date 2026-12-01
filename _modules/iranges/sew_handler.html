@@ -4,10 +4,11 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark"><link rel="index" title="Index" href="../../genindex.html"><link rel="search" title="Search" href="../../search.html">
 
-    <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
-        <title>iranges.sew_handler - IRanges 0.7.3 documentation</title>
+    <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
+        <title>iranges.sew_handler - IRanges 0.7.4 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
     <link rel="stylesheet" type="text/css" href="../../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx_autodoc_typehints.css?v=057ac668" />
     <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
     <link rel="stylesheet" type="text/css" href="../../_static/styles/furo-extensions.css?v=8dab3a3b" />
     
@@ -161,7 +162,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../index.html"><div class="brand">IRanges 0.7.3 documentation</div></a>
+      <a href="../../index.html"><div class="brand">IRanges 0.7.4 documentation</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -182,7 +183,7 @@
       
       <div class="sidebar-sticky"><a class="sidebar-brand" href="../../index.html">
   
-  <span class="sidebar-brand-text">IRanges 0.7.3 documentation</span>
+  <span class="sidebar-brand-text">IRanges 0.7.4 documentation</span>
   
 </a><form class="sidebar-search-container" method="get" action="../../search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
@@ -245,9 +246,9 @@
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">.utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">handle_negative_coords</span><span class="p">,</span> <span class="n">normalize_array</span>
 
-<span class="n">__author__</span> <span class="o">=</span> <span class="s2">&quot;Jayaram Kancherla&quot;</span>
-<span class="n">__copyright__</span> <span class="o">=</span> <span class="s2">&quot;jkanche&quot;</span>
-<span class="n">__license__</span> <span class="o">=</span> <span class="s2">&quot;MIT&quot;</span>
+<span class="n">__author__</span> <span class="o">=</span> <span class="s2">"Jayaram Kancherla"</span>
+<span class="n">__copyright__</span> <span class="o">=</span> <span class="s2">"jkanche"</span>
+<span class="n">__license__</span> <span class="o">=</span> <span class="s2">"MIT"</span>
 
 <span class="c1"># reference: https://github.com/Bioconductor/IRanges/blob/devel/R/IRanges-constructor.R#L201</span>
 
@@ -255,7 +256,7 @@
 <div class="viewcode-block" id="SEWWrangler">
 <a class="viewcode-back" href="../../api/iranges.html#iranges.sew_handler.SEWWrangler">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">SEWWrangler</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Handler to resolve start/end/width parameters.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Handler to resolve start/end/width parameters."""</span>
 
 <div class="viewcode-block" id="SEWWrangler.__init__">
 <a class="viewcode-back" href="../../api/iranges.html#iranges.sew_handler.SEWWrangler.__init__">[docs]</a>
@@ -268,7 +269,7 @@
         <span class="n">translate_negative</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
         <span class="n">allow_nonnarrowing</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
     <span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Initialize SEW parameters.</span>
+<span class="w">        </span><span class="sd">"""Initialize SEW parameters.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            ref_widths:</span>
@@ -288,7 +289,7 @@
 
 <span class="sd">            allow_nonnarrowing:</span>
 <span class="sd">                Whether to allow ranges wider than reference.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">ref_widths</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">ref_widths</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int32</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">length</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">ref_widths</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">allow_nonnarrowing</span> <span class="o">=</span> <span class="n">allow_nonnarrowing</span>
@@ -308,37 +309,37 @@
                 <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">too_wide</span><span class="p">):</span>
                     <span class="n">idx</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">too_wide</span><span class="p">)[</span><span class="mi">0</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span>
                     <span class="k">raise</span> <span class="ne">Exception</span><span class="p">(</span>
-                        <span class="sa">f</span><span class="s2">&quot;solving row </span><span class="si">{</span><span class="n">idx</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="si">}</span><span class="s2">: &#39;allow.nonnarrowing&#39; is FALSE and &quot;</span>
-                        <span class="sa">f</span><span class="s2">&quot;the supplied end (</span><span class="si">{</span><span class="nb">int</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">end</span><span class="p">[</span><span class="n">idx</span><span class="p">])</span><span class="si">}</span><span class="s2">) is &gt; refwidth&quot;</span>
+                        <span class="sa">f</span><span class="s2">"solving row </span><span class="si">{</span><span class="n">idx</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="si">}</span><span class="s2">: 'allow.nonnarrowing' is FALSE and "</span>
+                        <span class="sa">f</span><span class="s2">"the supplied end (</span><span class="si">{</span><span class="nb">int</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">end</span><span class="p">[</span><span class="n">idx</span><span class="p">])</span><span class="si">}</span><span class="s2">) is &gt; refwidth"</span>
                     <span class="p">)</span></div>
 
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_validate_narrowing</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">starts</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">widths</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Validate that ranges don&#39;t exceed reference width.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Validate that ranges don't exceed reference width."""</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">allow_nonnarrowing</span><span class="p">:</span>
             <span class="n">ends</span> <span class="o">=</span> <span class="n">starts</span> <span class="o">+</span> <span class="n">widths</span> <span class="o">-</span> <span class="mi">1</span>
             <span class="n">too_wide</span> <span class="o">=</span> <span class="n">ends</span> <span class="o">&gt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">ref_widths</span>
             <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">too_wide</span><span class="p">):</span>
                 <span class="n">idx</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">too_wide</span><span class="p">)[</span><span class="mi">0</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span>
                 <span class="k">raise</span> <span class="ne">Exception</span><span class="p">(</span>
-                    <span class="sa">f</span><span class="s2">&quot;solving row </span><span class="si">{</span><span class="n">idx</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="si">}</span><span class="s2">: &#39;allow.nonnarrowing&#39; is FALSE and &quot;</span>
-                    <span class="sa">f</span><span class="s2">&quot;the solved end (</span><span class="si">{</span><span class="nb">int</span><span class="p">(</span><span class="n">ends</span><span class="p">[</span><span class="n">idx</span><span class="p">])</span><span class="si">}</span><span class="s2">) is &gt; refwidth&quot;</span>
+                    <span class="sa">f</span><span class="s2">"solving row </span><span class="si">{</span><span class="n">idx</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="si">}</span><span class="s2">: 'allow.nonnarrowing' is FALSE and "</span>
+                    <span class="sa">f</span><span class="s2">"the solved end (</span><span class="si">{</span><span class="nb">int</span><span class="p">(</span><span class="n">ends</span><span class="p">[</span><span class="n">idx</span><span class="p">])</span><span class="si">}</span><span class="s2">) is &gt; refwidth"</span>
                 <span class="p">)</span>
 
 <div class="viewcode-block" id="SEWWrangler.solve">
 <a class="viewcode-back" href="../../api/iranges.html#iranges.sew_handler.SEWWrangler.solve">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">solve</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Resolve Start/End/Width parameters to concrete ranges.</span>
+<span class="w">        </span><span class="sd">"""Resolve Start/End/Width parameters to concrete ranges.</span>
 
 <span class="sd">        Returns:</span>
 <span class="sd">            Tuple of resolved (starts, widths) ranges.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">out_starts</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">length</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int32</span><span class="p">)</span>
         <span class="n">out_widths</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">ref_widths</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
 
         <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">width</span><span class="o">.</span><span class="n">mask</span><span class="o">.</span><span class="n">all</span><span class="p">():</span>
             <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">any</span><span class="p">((</span><span class="o">~</span><span class="bp">self</span><span class="o">.</span><span class="n">width</span><span class="o">.</span><span class="n">mask</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">width</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">)):</span>
-                <span class="k">raise</span> <span class="ne">Exception</span><span class="p">(</span><span class="s2">&quot;negative values are not allowed in &#39;width&#39;&quot;</span><span class="p">)</span>
+                <span class="k">raise</span> <span class="ne">Exception</span><span class="p">(</span><span class="s2">"negative values are not allowed in 'width'"</span><span class="p">)</span>
 
             <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">end</span><span class="o">.</span><span class="n">mask</span><span class="o">.</span><span class="n">all</span><span class="p">():</span>
                 <span class="c1"># Width and end specified</span>
@@ -365,7 +366,7 @@
             <span class="n">out_starts</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">start</span>
             <span class="n">out_widths</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">end</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">start</span> <span class="o">+</span> <span class="mi">1</span>
             <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">out_widths</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">):</span>
-                <span class="k">raise</span> <span class="ne">Exception</span><span class="p">(</span><span class="s2">&quot;ranges contain negative width&quot;</span><span class="p">)</span>
+                <span class="k">raise</span> <span class="ne">Exception</span><span class="p">(</span><span class="s2">"ranges contain negative width"</span><span class="p">)</span>
             <span class="c1"># Validate after computing</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_validate_narrowing</span><span class="p">(</span><span class="n">out_starts</span><span class="p">,</span> <span class="n">out_widths</span><span class="p">)</span>
 
@@ -417,7 +418,7 @@
       
     </aside>
   </div>
-</div><script src="../../_static/documentation_options.js?v=c98573da"></script>
+</div><script src="../../_static/documentation_options.js?v=020ce317"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/scripts/furo.js?v=46bd48cc"></script>

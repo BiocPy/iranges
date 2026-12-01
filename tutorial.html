@@ -5,10 +5,11 @@
     <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
 <link rel="index" title="Index" href="genindex.html"><link rel="search" title="Search" href="search.html"><link rel="next" title="iranges" href="api/modules.html"><link rel="prev" title="IRanges" href="index.html">
 
-    <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
-        <title>IRanges: Interval arithmetic - IRanges 0.7.3 documentation</title>
+    <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
+        <title>IRanges: Interval arithmetic - IRanges 0.7.4 documentation</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
     <link rel="stylesheet" type="text/css" href="_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx_autodoc_typehints.css?v=057ac668" />
     <link rel="stylesheet" type="text/css" href="_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
     <link rel="stylesheet" type="text/css" href="_static/styles/furo-extensions.css?v=8dab3a3b" />
     
@@ -162,7 +163,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="index.html"><div class="brand">IRanges 0.7.3 documentation</div></a>
+      <a href="index.html"><div class="brand">IRanges 0.7.4 documentation</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -183,7 +184,7 @@
       
       <div class="sidebar-sticky"><a class="sidebar-brand" href="index.html">
   
-  <span class="sidebar-brand-text">IRanges 0.7.3 documentation</span>
+  <span class="sidebar-brand-text">IRanges 0.7.4 documentation</span>
   
 </a><form class="sidebar-search-container" method="get" action="search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
@@ -297,11 +298,11 @@
 <p>Properties can be accessed directly from the object:</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Number of intervals:&quot;</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">ir</span><span class="p">))</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="s2">"Number of intervals:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">ir</span><span class="p">))</span>
 
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;start positions:&quot;</span><span class="p">,</span> <span class="n">ir</span><span class="o">.</span><span class="n">get_start</span><span class="p">())</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;width of each interval:&quot;</span><span class="p">,</span> <span class="n">ir</span><span class="o">.</span><span class="n">get_width</span><span class="p">())</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;end positions:&quot;</span><span class="p">,</span> <span class="n">ir</span><span class="o">.</span><span class="n">get_end</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"start positions:"</span><span class="p">,</span> <span class="n">ir</span><span class="o">.</span><span class="n">get_start</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"width of each interval:"</span><span class="p">,</span> <span class="n">ir</span><span class="o">.</span><span class="n">get_width</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"end positions:"</span><span class="p">,</span> <span class="n">ir</span><span class="o">.</span><span class="n">get_end</span><span class="p">())</span>
 </pre></div>
 </div>
 </div>
@@ -317,9 +318,9 @@ end positions: [ 2  5 14 -4  4  2 -5 12]
 <p>Just like BiocFrame, these classes offer both functional-style and property-based getters and setters.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;start positions:&quot;</span><span class="p">,</span> <span class="n">ir</span><span class="o">.</span><span class="n">start</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;width of each interval:&quot;</span><span class="p">,</span> <span class="n">ir</span><span class="o">.</span><span class="n">width</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;end positions:&quot;</span><span class="p">,</span> <span class="n">ir</span><span class="o">.</span><span class="n">end</span><span class="p">)</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="s2">"start positions:"</span><span class="p">,</span> <span class="n">ir</span><span class="o">.</span><span class="n">start</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"width of each interval:"</span><span class="p">,</span> <span class="n">ir</span><span class="o">.</span><span class="n">width</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"end positions:"</span><span class="p">,</span> <span class="n">ir</span><span class="o">.</span><span class="n">end</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -393,7 +394,7 @@ end positions: [ 2  5 14 -4  4  2 -5 12]
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">query</span> <span class="o">=</span> <span class="n">IRanges</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">9</span><span class="p">],</span> <span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">2</span><span class="p">])</span>
 <span class="n">subject</span> <span class="o">=</span> <span class="n">IRanges</span><span class="p">([</span><span class="mi">3</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">12</span><span class="p">],</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">])</span>
 
-<span class="n">nearest</span> <span class="o">=</span> <span class="n">subject</span><span class="o">.</span><span class="n">nearest</span><span class="p">(</span><span class="n">query</span><span class="p">,</span> <span class="n">select</span><span class="o">=</span><span class="s2">&quot;all&quot;</span><span class="p">)</span>
+<span class="n">nearest</span> <span class="o">=</span> <span class="n">subject</span><span class="o">.</span><span class="n">nearest</span><span class="p">(</span><span class="n">query</span><span class="p">,</span> <span class="n">select</span><span class="o">=</span><span class="s2">"all"</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">nearest</span><span class="p">)</span>
 </pre></div>
 </div>
@@ -471,14 +472,14 @@ end positions: [ 2  5 14 -4  4  2 -5 12]
 <span class="ne">----&gt; </span><span class="mi">1</span> <span class="n">narrowed</span> <span class="o">=</span> <span class="n">ir</span><span class="o">.</span><span class="n">narrow</span><span class="p">(</span><span class="n">start</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
 <span class="g g-Whitespace">      </span><span class="mi">2</span> <span class="nb">print</span><span class="p">(</span><span class="n">narrowed</span><span class="p">)</span>
 
-<span class="nn">File ~/work/IRanges/IRanges/.tox/docs/lib/python3.12/site-packages/iranges/IRanges.py:1022,</span> in <span class="ni">IRanges.narrow</span><span class="nt">(self, start, width, end, in_place)</span>
+<span class="nn">File ~/work/iranges/iranges/.tox/docs/lib/python3.12/site-packages/iranges/IRanges.py:1022,</span> in <span class="ni">IRanges.narrow</span><span class="nt">(self, start, width, end, in_place)</span>
 <span class="g g-Whitespace">   </span><span class="mi">1019</span>     <span class="k">return</span> <span class="n">output</span>
 <span class="g g-Whitespace">   </span><span class="mi">1021</span> <span class="n">sew</span> <span class="o">=</span> <span class="n">SEWWrangler</span><span class="p">(</span><span class="n">output</span><span class="o">.</span><span class="n">_width</span><span class="p">,</span> <span class="n">start</span><span class="p">,</span> <span class="n">end</span><span class="p">,</span> <span class="n">width</span><span class="p">,</span> <span class="n">translate_negative</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">allow_nonnarrowing</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 <span class="ne">-&gt; </span><span class="mi">1022</span> <span class="n">window_starts</span><span class="p">,</span> <span class="n">window_widths</span> <span class="o">=</span> <span class="n">sew</span><span class="o">.</span><span class="n">solve</span><span class="p">()</span>
 <span class="g g-Whitespace">   </span><span class="mi">1024</span> <span class="n">output</span><span class="o">.</span><span class="n">_start</span> <span class="o">=</span> <span class="n">output</span><span class="o">.</span><span class="n">_start</span> <span class="o">+</span> <span class="n">window_starts</span> <span class="o">-</span> <span class="mi">1</span>
 <span class="g g-Whitespace">   </span><span class="mi">1025</span> <span class="n">output</span><span class="o">.</span><span class="n">_width</span> <span class="o">=</span> <span class="n">window_widths</span>
 
-<span class="nn">File ~/work/IRanges/IRanges/.tox/docs/lib/python3.12/site-packages/iranges/sew_handler.py:109,</span> in <span class="ni">SEWWrangler.solve</span><span class="nt">(self)</span>
+<span class="nn">File ~/work/iranges/iranges/.tox/docs/lib/python3.12/site-packages/iranges/sew_handler.py:109,</span> in <span class="ni">SEWWrangler.solve</span><span class="nt">(self)</span>
 <span class="g g-Whitespace">    </span><span class="mi">107</span>     <span class="n">out_widths</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">width</span>
 <span class="g g-Whitespace">    </span><span class="mi">108</span>     <span class="c1"># Validate after computing</span>
 <span class="ne">--&gt; </span><span class="mi">109</span>     <span class="bp">self</span><span class="o">.</span><span class="n">_validate_narrowing</span><span class="p">(</span><span class="n">out_starts</span><span class="p">,</span> <span class="n">out_widths</span><span class="p">)</span>
@@ -486,15 +487,15 @@ end positions: [ 2  5 14 -4  4  2 -5 12]
 <span class="g g-Whitespace">    </span><span class="mi">112</span>     <span class="c1"># Only width specified</span>
 <span class="g g-Whitespace">    </span><span class="mi">113</span>     <span class="n">out_widths</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">width</span>
 
-<span class="nn">File ~/work/IRanges/IRanges/.tox/docs/lib/python3.12/site-packages/iranges/sew_handler.py:77,</span> in <span class="ni">SEWWrangler._validate_narrowing</span><span class="nt">(self, starts, widths)</span>
+<span class="nn">File ~/work/iranges/iranges/.tox/docs/lib/python3.12/site-packages/iranges/sew_handler.py:77,</span> in <span class="ni">SEWWrangler._validate_narrowing</span><span class="nt">(self, starts, widths)</span>
 <span class="g g-Whitespace">     </span><span class="mi">75</span> <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">too_wide</span><span class="p">):</span>
 <span class="g g-Whitespace">     </span><span class="mi">76</span>     <span class="n">idx</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">too_wide</span><span class="p">)[</span><span class="mi">0</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span>
 <span class="ne">---&gt; </span><span class="mi">77</span>     <span class="k">raise</span> <span class="ne">Exception</span><span class="p">(</span>
-<span class="g g-Whitespace">     </span><span class="mi">78</span>         <span class="sa">f</span><span class="s2">&quot;solving row </span><span class="si">{</span><span class="n">idx</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="si">}</span><span class="s2">: &#39;allow.nonnarrowing&#39; is FALSE and &quot;</span>
-<span class="g g-Whitespace">     </span><span class="mi">79</span>         <span class="sa">f</span><span class="s2">&quot;the solved end (</span><span class="si">{</span><span class="nb">int</span><span class="p">(</span><span class="n">ends</span><span class="p">[</span><span class="n">idx</span><span class="p">])</span><span class="si">}</span><span class="s2">) is &gt; refwidth&quot;</span>
+<span class="g g-Whitespace">     </span><span class="mi">78</span>         <span class="sa">f</span><span class="s2">"solving row </span><span class="si">{</span><span class="n">idx</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="si">}</span><span class="s2">: 'allow.nonnarrowing' is FALSE and "</span>
+<span class="g g-Whitespace">     </span><span class="mi">79</span>         <span class="sa">f</span><span class="s2">"the solved end (</span><span class="si">{</span><span class="nb">int</span><span class="p">(</span><span class="n">ends</span><span class="p">[</span><span class="n">idx</span><span class="p">])</span><span class="si">}</span><span class="s2">) is &gt; refwidth"</span>
 <span class="g g-Whitespace">     </span><span class="mi">80</span>     <span class="p">)</span>
 
-<span class="ne">Exception</span>: solving row 2: &#39;allow.nonnarrowing&#39; is FALSE and the solved end (5) is &gt; refwidth
+<span class="ne">Exception</span>: solving row 2: 'allow.nonnarrowing' is FALSE and the solved end (5) is &gt; refwidth
 </pre></div>
 </div>
 </div>
@@ -660,7 +661,7 @@ end positions: [ 2  5 14 -4  4  2 -5 12]
       
     </aside>
   </div>
-</div><script src="_static/documentation_options.js?v=c98573da"></script>
+</div><script src="_static/documentation_options.js?v=020ce317"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/scripts/furo.js?v=46bd48cc"></script>
