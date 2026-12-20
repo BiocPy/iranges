@@ -106,7 +106,7 @@ jobs:
 
   deploy_pages:
     name: Deploy GitHub Pages
-    needs: build_docs
+    needs: [build_docs, upload_pypi]
     runs-on: ubuntu-latest
     permissions:
       pages: write

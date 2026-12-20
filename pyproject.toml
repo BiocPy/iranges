@@ -100,7 +100,7 @@ skip = [
     "*-win32",
 ]
 test-extras = [
-    "testing",
+    "testing-minimal",
 ]
 test-command = "pytest {project}/tests"
 
