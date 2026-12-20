@@ -1,7 +1,8 @@
 from __future__ import annotations
 
+from collections.abc import Sequence
 from copy import deepcopy
-from typing import Any, Dict, List, Literal, Optional, Sequence, Tuple, Union
+from typing import Any, Dict, List, Literal, Optional, Tuple, Union
 from warnings import warn
 
 import biocutils as ut
@@ -151,7 +152,7 @@ class IRanges(ut.BiocObject):
 
     def _validate_names(self):
         if self._names is None:
-            return None
+            return
 
         if not isinstance(self._names, ut.Names):
             raise ValueError("'names' should be a list of strings.")
