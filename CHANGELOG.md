@@ -1,5 +1,9 @@
 # Changelog
 
+## Version 0.8.0
+
+- Migrate to scikit-build, supports windows builds now.
+
 ## Version 0.7.0 - 0.7.3
 
 - Classes extend `BiocObject` from biocutils.
