@@ -71,6 +71,11 @@ testing = [
     "pytest",
     "pytest-cov",
 ]
+testing-minimal = [
+    "pandas",
+    "pytest",
+    "pytest-cov",
+]
 
 [tool.scikit-build]
 build.verbose = true

@@ -1,8 +1,10 @@
 import numpy as np
-import polars as pl
+import pytest
 from biocframe import BiocFrame
 
 from iranges import IRanges
+
+pl = pytest.importorskip("polars")
 
 __author__ = "Jayaram Kancherla"
 __copyright__ = "jkanche"

@@ -62,8 +62,15 @@ jobs:
         run: python -m pip install tox coverage
 
       - name: Run tests
+        if: ${{ matrix.build-type != 'no-gil' }}
         run: >-
           tox
+          -- -rFEx --durations 10 --color yes --cov=iranges --cov-branch --cov-report=xml
+
+      - name: Run tests (no-gil)
+        if: ${{ matrix.build-type == 'no-gil' }}
+        run: >-
+          tox -e no-gil
           -- -rFEx --durations 10 --color yes --cov=iranges --cov-branch --cov-report=xml
 
       - name: Check for codecov token availability
