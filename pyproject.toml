@@ -49,7 +49,7 @@ classifiers = [
     "Typing :: Typed",
 ]
 dependencies = [
-    "biocutils>=0.3.3",
+    "biocutils>=0.5.2",
     "biocframe>=0.7.2",
     "compressed_lists>=0.4.3",
     "numpy",
